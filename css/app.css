@@ -288,6 +288,14 @@ body[data-view="home"] main { padding-top: 0; }
 .tbl tr.active td:first-child { border-radius: 8px 0 0 8px; }
 .tbl tr.active td:last-child { border-radius: 0 8px 8px 0; }
 
+/* ---- Äquivalente Querschnitte ---- */
+.form-head { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 22px 4px 8px; font-weight: 700; }
+.aeq-sketch { display: block; width: 100%; max-width: 360px; height: auto; margin: 4px auto 6px; }
+.aeq-sketch .src { fill: var(--surface-2); stroke: var(--muted); stroke-width: 1.6; }
+.aeq-sketch .dst { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 2; }
+.aeq-sketch .arrow { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aeq-sketch text { fill: var(--muted); font-size: 11px; font-weight: 600; text-anchor: middle; }
+
 /* ---- Geometrie ---- */
 .shape-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 14px; }
 .shape-btn {
