@@ -1,7 +1,7 @@
 // Firmendaten pflegen: Materialien, ζ-Werte, Komponenten. Import/Export als JSON-Datei.
 
 import {
-  BEREICHE, holeFirmendaten, speichereFirmendaten, uebernehmeImport, zuruecksetzen, parseImport, zuJSON, anzahl,
+  BEREICHE, anzeigename, holeFirmendaten, speichereFirmendaten, uebernehmeImport, zuruecksetzen, parseImport, zuJSON, anzahl,
 } from '../data/firmendaten.js';
 import { parseNum } from '../core/units.js';
 import { numField, textField, segmented, esc, el, dialog, toast, neueId, zuEingabe, laden, speichern } from '../ui/dom.js';
@@ -35,8 +35,9 @@ export function render(root) {
     const def = BEREICHE[tab];
     const q = suche.trim().toLowerCase();
     const liste = d[tab]
-      .filter((e) => !q || [e.name, e.kategorie, e.bemerkung].some((x) => String(x ?? '').toLowerCase().includes(q)))
-      .sort((a, b) => String(a.kategorie ?? '').localeCompare(String(b.kategorie ?? ''), 'de') || a.name.localeCompare(b.name, 'de'));
+      .filter((e) => !q || [anzeigename(tab, e), e.kategorie, e.bemerkung].some((x) => String(x ?? '').toLowerCase().includes(q)))
+      .sort((a, b) => String(a.kategorie ?? '').localeCompare(String(b.kategorie ?? ''), 'de')
+        || (def.sortiere ? def.sortiere(a, b) : a.name.localeCompare(b.name, 'de')));
     let gruppe = null;
     const html = liste.map((e) => {
       let kopf = '';
@@ -45,8 +46,8 @@ export function render(root) {
         kopf = `<h3 class="group-head">${esc(gruppe)}</h3>`;
       }
       return `${kopf}<button type="button" class="data-item" data-id="${esc(e.id)}">
-        <span><b>${esc(e.name)}</b>${e.bemerkung ? `<small>${esc(e.bemerkung)}</small>` : ''}</span>
-        <span class="data-val">${esc(def.kurz(e))}</span></button>`;
+        <span><b>${esc(anzeigename(tab, e))}</b>${e.bemerkung ? `<small>${esc(e.bemerkung)}</small>` : ''}</span>
+        ${def.kurz(e) ? `<span class="data-val">${esc(def.kurz(e))}</span>` : ''}</button>`;
     }).join('');
     return html || `<p class="muted">${q ? 'Keine Treffer.' : `Noch keine Einträge. Lege mit „+ ${def.einzahl}“ den ersten an.`}</p>`;
   }
@@ -62,6 +63,7 @@ export function render(root) {
           <input type="search" id="suche" placeholder="Suchen …" value="${esc(suche)}" aria-label="Suchen">
           <button type="button" class="btn primary" data-akt="neu">+ ${esc(def.einzahl)}</button>
         </div>
+        ${def.listeneingabe ? '<button type="button" class="btn small list-btn" data-akt="liste">Mehrere Werte auf einmal eingeben …</button>' : ''}
         <div id="liste" class="data-list">${eintraege()}</div>
       </section>`;
   }
@@ -97,10 +99,51 @@ export function render(root) {
         zeichne();
       },
       beiLoeschen: () => {
-        if (!confirm(`„${vorhanden.name}“ löschen?`)) return;
+        if (!confirm(`„${anzeigename(tab, vorhanden)}“ löschen?`)) return;
         d[tab] = d[tab].filter((x) => x.id !== id);
         speichereFirmendaten(d);
         zeichne();
+      },
+    });
+  }
+
+  function listeneingabe() {
+    const d = holeFirmendaten();
+    const inhalt = el(`<div>
+      <label class="field"><span class="field-label">Durchmesser in mm</span>
+        <textarea name="werte" rows="4" class="textarea" placeholder="z. B. 80; 100; 120; 140; 160; 180; 200"></textarea>
+        <small class="field-hint">Getrennt durch Semikolon, Leerzeichen oder Zeilenumbruch. Vorhandene Werte werden übersprungen.</small></label>
+      ${textField('reihe', 'Reihe (optional)', '', { placeholder: 'z. B. Absaugrohr' })}
+      <button type="button" class="btn small" data-norm>Normreihe einfügen (DIN EN 1506)</button>
+    </div>`);
+    inhalt.querySelector('[data-norm]').onclick = async () => {
+      const { NENNDURCHMESSER_MM } = await import('../core/flow.js');
+      inhalt.querySelector('[name=werte]').value = NENNDURCHMESSER_MM.join('; ');
+    };
+    dialog({
+      titel: 'Nennweiten eingeben',
+      inhalt,
+      speichern: 'Hinzufügen',
+      beiSpeichern: () => {
+        const roh = inhalt.querySelector('[name=werte]').value;
+        const reihe = inhalt.querySelector('[name=reihe]').value.trim();
+        // Trennzeichen: ; Leerzeichen Zeilenumbruch – Komma bleibt Dezimalzeichen
+        const teile = roh.split(/[;\s]+/).filter(Boolean);
+        const werte = teile.map(parseNum);
+        const falsch = teile.filter((_, i) => !(werte[i] > 0));
+        if (!teile.length) { toast('Bitte Werte eingeben'); return false; }
+        if (falsch.length) { toast(`Ungültig: ${falsch.slice(0, 3).join(', ')}`); return false; }
+        const vorhanden = new Set(d.nennweiten.filter((e) => (e.kategorie || '') === reihe).map((e) => e.d_mm));
+        let neu = 0;
+        for (const w of werte) {
+          if (vorhanden.has(w)) continue;
+          vorhanden.add(w);
+          d.nennweiten.push({ id: neueId(), d_mm: w, kategorie: reihe, bemerkung: '' });
+          neu++;
+        }
+        speichereFirmendaten(d);
+        zeichne();
+        toast(`${neu} Nennweite${neu === 1 ? '' : 'n'} hinzugefügt`);
       },
     });
   }
@@ -156,6 +199,7 @@ export function render(root) {
     const b = e.target.closest('[data-akt]');
     if (!b) return;
     if (b.dataset.akt === 'neu') bearbeiten(null);
+    if (b.dataset.akt === 'liste') listeneingabe();
     if (b.dataset.akt === 'export') exportieren();
     if (b.dataset.akt === 'import') root.querySelector('#datei').click();
     if (b.dataset.akt === 'reset' && confirm('Alle Firmendaten auf diesem Gerät löschen und die Standardwerte wiederherstellen?\n\nTipp: Vorher exportieren.')) {

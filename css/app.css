@@ -296,6 +296,28 @@ body[data-view="home"] main { padding-top: 0; }
 .aeq-sketch .arrow { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .aeq-sketch text { fill: var(--muted); font-size: 11px; font-weight: 600; text-anchor: middle; }
 
+/* ---- Sammelleitung ---- */
+.grp { background: var(--surface-2); border-radius: 14px; padding: 10px 12px 12px; margin-top: 10px; }
+.grp-head { display: flex; align-items: center; justify-content: space-between; }
+.grp-tools { display: flex; gap: 0; }
+.seg-small { margin-top: 4px; background: var(--surface); }
+.seg-small button { padding: 7px 4px; }
+.grp .field-input { background: var(--surface); }
+.grp-grid { display: grid; gap: 0 10px; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.grp-grid.rechteck { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grp-grid > .field:last-child { grid-column: 1 / -1; }
+.add-grp { width: 100%; margin-top: 12px; border: 1.5px dashed color-mix(in srgb, var(--blue) 40%, transparent); background: transparent; color: var(--blue); }
+.list-btn { margin-top: 10px; background: transparent; color: var(--blue); padding-left: 4px; }
+.textarea {
+  display: block; width: 100%; border: 1.5px solid transparent; border-radius: var(--radius-s); background: var(--input-bg);
+  padding: 11px 14px; font: inherit; font-size: 16px; color: inherit; resize: vertical; outline: none;
+}
+.textarea:focus { border-color: var(--blue); background: var(--surface); }
+.tbl td.warn { color: var(--warn); font-weight: 650; }
+.tbl.staffel tr.step td { border-top: 2px solid var(--blue); }
+.tbl.staffel tr.step td:nth-child(5) b { color: var(--blue); }
+.note a { color: var(--blue); }
+
 /* ---- Geometrie ---- */
 .shape-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 14px; }
 .shape-btn {

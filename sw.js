@@ -1,7 +1,7 @@
 // Service Worker: hält die App offline verfügbar.
 // Bei jeder Änderung an App-Dateien VERSION erhöhen, damit Geräte das Update erhalten.
 
-const VERSION = 'lufttools-v1.4.0';
+const VERSION = 'lufttools-v1.5.0';
 
 const DATEIEN = [
   './',
@@ -17,12 +17,14 @@ const DATEIEN = [
   './js/core/geometry.js',
   './js/core/filter.js',
   './js/core/aequivalenz.js',
+  './js/core/sammel.js',
   './js/data/firmendaten.js',
   './js/tools/umrechner.js',
   './js/tools/druckverlust.js',
   './js/tools/geometrie.js',
   './js/tools/filter.js',
   './js/tools/aequivalent.js',
+  './js/tools/sammelleitung.js',
   './js/tools/firmendaten.js',
   './icons/icon.svg',
   './icons/icon-192.png',

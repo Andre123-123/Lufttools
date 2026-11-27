@@ -46,7 +46,38 @@ export const BEREICHE = {
     kurz: (e) =>
       `Δp = ${String(e.dp_pa).replace('.', ',')} Pa` + (e.v_nenn_m3h ? ` bei ${String(e.v_nenn_m3h).replace('.', ',')} m³/h` : ''),
   },
+  nennweiten: {
+    titel: 'Nennweiten',
+    einzahl: 'Nennweite',
+    hinweis: 'Rohr-Nennweiten (Innendurchmesser) für die Auslegung, z. B. der Sammelleitung. Mit „Reihe“ lassen sich mehrere Reihen getrennt pflegen.',
+    felder: [
+      { key: 'd_mm', label: 'Durchmesser', typ: 'zahl', einheit: 'mm', pflicht: true },
+      { key: 'kategorie', label: 'Reihe', typ: 'text', placeholder: 'z. B. Absaugrohr' },
+      { key: 'bemerkung', label: 'Bemerkung', typ: 'text' },
+    ],
+    anzeige: (e) => `Ø ${String(e.d_mm).replace('.', ',')} mm`,
+    kurz: () => '',
+    sortiere: (a, b) => a.d_mm - b.d_mm,
+    listeneingabe: true,
+  },
 };
+
+/** Anzeigename eines Eintrags. */
+export const anzeigename = (bereich, e) => BEREICHE[bereich].anzeige?.(e) ?? e.name;
+
+/**
+ * Nennweiten-Reihen aus den Firmendaten: { 'Reihenname': [d_mm, …] } (aufsteigend, ohne Duplikate).
+ * Einträge ohne Reihe landen unter 'Standard'.
+ */
+export function nennweitenReihen(daten = holeFirmendaten()) {
+  const reihen = {};
+  for (const e of daten.nennweiten ?? []) {
+    if (!(e.d_mm > 0)) continue;
+    const k = e.kategorie?.trim() || 'Standard';
+    (reihen[k] ??= new Set()).add(e.d_mm);
+  }
+  return Object.fromEntries(Object.entries(reihen).map(([k, v]) => [k, [...v].sort((a, b) => a - b)]));
+}
 
 const RICHTWERT = 'Richtwert – bitte prüfen';
 
@@ -66,6 +97,7 @@ export function standardDaten() {
     ],
     zeta: [],
     komponenten: [],
+    nennweiten: [],
   };
 }
 

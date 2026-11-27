@@ -10,9 +10,10 @@ Die App ist nur für den internen Gebrauch im Team gedacht. Sie läuft offline, 
 | **Umrechner** | Volumenstrom ↔ Geschwindigkeit ↔ Querschnitt (rund, rechteckig, Fläche), Nenndurchmesser-Vorschlag, hydraulischer und gleichwertiger Durchmesser, dynamischer Druck |
 | **Äquivalente Querschnitte** | Rund ↔ eckig und eckig ↔ eckig bei gleicher Fläche, gleichem Druckverlust (Huebscher) oder gleichem hydraulischen Durchmesser; Breite, Seitenverhältnis oder quadratisch vorgeben; Nenndurchmesser bzw. Rasterrundung; Vergleich aller Kriterien |
 | **Druckverlust** | Strang aus geraden Leitungen (Darcy-Weisbach, Colebrook-White), Formteilen (ζ) und Komponenten (Δp, quadratisch umgerechnet); Luftzustand aus Temperatur und Luftdruck; Stränge speichern und als Text teilen |
+| **Sammelleitung** | Absaugstellen (Anzahl × Querschnitt) → Sammelrohr über die Flächensumme mit frei wählbarem Zuschlag; direkte Sammlung oder gestaffelt (Ø je Abschnitt); Nennweiten aus den Firmendaten; Prüfung der Mindest-Transportgeschwindigkeit |
 | **Filterfläche** | Schlauchfilter: Filterfläche = n · π · d · L (Mantelfläche); gesucht Anzahl, Filterflächenbelastung oder Volumenstrom; Standardwerte als Schnellauswahl, Übersicht aller Standardlängen mit nächster Standardanzahl |
 | **Geometrie** | 12 Flächen und 10 Körper mit Skizze, darunter Kreisabschnitt und Pyramidenstumpf (Übergangsstück) |
-| **Firmendaten** | Materialien (Rauheit k), ζ-Werte, Komponenten pflegen; Import und Export als JSON-Datei |
+| **Firmendaten** | Materialien (Rauheit k), ζ-Werte, Komponenten, Rohr-Nennweiten (mehrere Reihen) pflegen; Import und Export als JSON-Datei |
 
 ## Firmendaten – bewusst nicht im Repository
 
