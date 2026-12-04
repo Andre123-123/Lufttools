@@ -21,6 +21,20 @@ test('parseNum: deutsche und englische Schreibweise', () => {
   assert.ok(Number.isNaN(parseNum('1,2,3')));
 });
 
+test('parseNum: Brüche', () => {
+  assert.equal(parseNum('3/4'), 0.75);
+  assert.equal(parseNum('1 1/2'), 1.5);
+  assert.equal(parseNum('1-1/2'), 1.5);
+  assert.ok(Number.isNaN(parseNum('1/0')));
+});
+
+test('Einheiten: Zoll, Fuß, cfm, psi', () => {
+  nahe(fromBase('laenge', toBase('laenge', 1, 'Zoll'), 'mm'), 25.4, 1e-12);
+  nahe(fromBase('laenge', toBase('laenge', 1, 'Fuß'), 'Zoll'), 12, 1e-12);
+  nahe(fromBase('volumenstrom', toBase('volumenstrom', 1000, 'cfm'), 'm³/h'), 1699.0108, 1e-7);
+  nahe(fromBase('druck', toBase('druck', 1, 'psi'), 'mbar'), 68.94757, 1e-6);
+});
+
 test('Einheiten: Volumenstrom und Druck', () => {
   nahe(toBase('volumenstrom', 3600, 'm³/h'), 1);
   nahe(fromBase('volumenstrom', 1, 'l/s'), 1000);
