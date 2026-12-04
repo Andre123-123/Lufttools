@@ -3,7 +3,7 @@
 
 import { esc, toast } from './ui/dom.js';
 
-export const APP_VERSION = '1.6.0';
+export const APP_VERSION = '1.7.0';
 
 const ICON = {
   umrechner: '<path d="M4 9h13l-3-3M20 15H7l3 3"/>',
@@ -11,6 +11,7 @@ const ICON = {
   aequivalent: '<circle cx="7" cy="12" r="4.5"/><rect x="14" y="7" width="8" height="10" rx="1"/><path d="M11 12h2"/>',
   sammelleitung: '<path d="M3 18h18M6 4v14M12 4v14M18 4v14"/><path d="M4.5 4h3M10.5 4h3M16.5 4h3"/>',
   einheiten: '<path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+  schnecke: '<path d="M2 12h20"/><path d="M5 6c2 0 2 12 4 12s2-12 4-12 2 12 4 12 2-12 4-12"/>',
   filter: '<rect x="4" y="3" width="4" height="18" rx="2"/><rect x="10" y="3" width="4" height="18" rx="2"/><rect x="16" y="3" width="4" height="18" rx="2"/>',
   geometrie: '<rect x="3" y="11" width="9" height="9"/><circle cx="16.5" cy="7.5" r="4.5"/>',
   firmendaten: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
@@ -23,6 +24,7 @@ const TOOLS = [
   { id: 'druckverlust', titel: 'Druckverlust', text: 'Kanal, Rohr, Formteile (ζ), Komponenten', laden: () => import('./tools/druckverlust.js') },
   { id: 'sammelleitung', titel: 'Sammelleitung', text: 'Absaugstellen → Sammelrohr · direkt oder gestaffelt', laden: () => import('./tools/sammelleitung.js') },
   { id: 'filter', titel: 'Filterfläche', text: 'Schlauchfilter · Filterflächenbelastung', laden: () => import('./tools/filter.js') },
+  { id: 'schnecke', titel: 'Schneckenförderer', text: 'Fördermenge m³/h und t/h', laden: () => import('./tools/schnecke.js') },
   { id: 'geometrie', titel: 'Geometrie', text: 'Flächen und Volumen', laden: () => import('./tools/geometrie.js') },
   { id: 'firmendaten', titel: 'Firmendaten', text: 'ζ-Werte, Materialien, Komponenten, Nennweiten', laden: () => import('./tools/firmendaten.js'), sekundaer: true },
 ];

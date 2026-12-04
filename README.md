@@ -13,6 +13,7 @@ Die App ist nur für den internen Gebrauch im Team gedacht. Sie läuft offline, 
 | **Druckverlust** | Strang aus geraden Leitungen (Darcy-Weisbach, Colebrook-White), Formteilen (ζ) und Komponenten (Δp, quadratisch umgerechnet); Luftzustand aus Temperatur und Luftdruck; Stränge speichern und als Text teilen |
 | **Sammelleitung** | Absaugstellen (Anzahl × Querschnitt) → Sammelrohr über die Flächensumme mit frei wählbarem Zuschlag; direkte Sammlung oder gestaffelt (Ø je Abschnitt); Nennweiten aus den Firmendaten; Prüfung der Mindest-Transportgeschwindigkeit |
 | **Filterfläche** | Schlauchfilter: Filterfläche = n · π · d · L (Mantelfläche); gesucht Anzahl, Filterflächenbelastung oder Volumenstrom; Standardwerte als Schnellauswahl, Übersicht aller Standardlängen mit nächster Standardanzahl |
+| **Schneckenförderer** | Fördermenge nach DIN 15262 aus Ø, Welle, Steigung, Drehzahl, Füllgrad und Neigung; mit Schüttdichte auch t/h |
 | **Geometrie** | 12 Flächen und 10 Körper mit Skizze, darunter Kreisabschnitt und Pyramidenstumpf (Übergangsstück) |
 | **Firmendaten** | Materialien (Rauheit k), ζ-Werte, Komponenten, Rohr-Nennweiten (mehrere Reihen) pflegen; Import und Export als JSON-Datei |
 
